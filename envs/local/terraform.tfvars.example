@@ -1,0 +1,7 @@
+project_name = "terraform-playground"
+
+default_tags = {
+  managed_by = "terraform"
+  purpose    = "learning"
+}
+
