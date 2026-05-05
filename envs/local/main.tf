@@ -1,9 +1,7 @@
-# Start by adding resources directly in this file.
-# Once the configuration grows, move logical groups into modules/.
 
-module "sample" {
-  source = "../../modules/sample"
+module "local" {
+  source     = "../../modules/vpc"
+  cidr_block = var.cidr_block
+  name       = var.name
 
-  enabled = false
 }
-
