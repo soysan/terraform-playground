@@ -1,6 +1,6 @@
 SHELL := /bin/zsh
 
-TF_DIR := environments/local
+TF_DIR := envs/local
 AWS_REGION ?= ap-northeast-1
 AWS_ACCESS_KEY_ID ?= test
 AWS_SECRET_ACCESS_KEY ?= test
@@ -27,10 +27,10 @@ validate:
 	cd $(TF_DIR) && terraform validate
 
 plan:
-	cd $(TF_DIR) && terraform plan
+	cd $(TF_DIR) && terraform plan -var-file=.terraform.tfvars
 
 apply:
-	cd $(TF_DIR) && terraform apply
+	cd $(TF_DIR) && terraform apply -var-file=.terraform.tfvars
 
 destroy:
 	cd $(TF_DIR) && terraform destroy
@@ -42,4 +42,3 @@ export AWS_REGION
 export AWS_ACCESS_KEY_ID
 export AWS_SECRET_ACCESS_KEY
 export AWS_ENDPOINT_URL
-
